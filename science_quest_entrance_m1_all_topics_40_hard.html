@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCIENCE QUEST • สอบเข้า ม.1 รวมทุกเรื่อง 40 ข้อ</title>
+<style>
+  :root{
+    --bg1:#07152f; --bg2:#10295a; --panel:#ffffff; --ink:#17223b;
+    --blue:#3b82f6; --cyan:#22d3ee; --violet:#8b5cf6; --gold:#fbbf24;
+    --green:#16a34a; --red:#dc2626; --muted:#6b7280;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; font-family:"Tahoma","Noto Sans Thai",sans-serif;
+    color:white; background:
+      radial-gradient(circle at 15% 15%,rgba(34,211,238,.20),transparent 28%),
+      radial-gradient(circle at 85% 12%,rgba(139,92,246,.24),transparent 26%),
+      linear-gradient(145deg,var(--bg1),var(--bg2));
+    overflow-x:hidden;
+  }
+  body:before, body:after{
+    content:""; position:fixed; border-radius:50%; filter:blur(2px); opacity:.35; pointer-events:none;
+  }
+  body:before{width:260px;height:260px;background:#1d4ed8;left:-110px;bottom:-90px}
+  body:after{width:220px;height:220px;background:#7c3aed;right:-80px;top:38%}
+  .wrap{width:min(1180px,94vw);margin:auto;padding:24px 0 40px}
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .brand{font-weight:900;letter-spacing:.08em;color:#a5f3fc;text-align:center;margin-bottom:10px}
+  .hero{
+    background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.18); border-radius:32px; padding:34px;
+    box-shadow:0 25px 70px rgba(0,0,0,.32); backdrop-filter:blur(12px);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+  .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.32);font-weight:800}
+  h1{font-size:clamp(34px,5vw,68px);line-height:1.04;margin:16px 0 12px}
+  .accent{background:linear-gradient(90deg,#67e8f9,#facc15,#c4b5fd);-webkit-background-clip:text;color:transparent}
+  .subtitle{font-size:clamp(17px,2vw,22px);line-height:1.7;color:#dbeafe}
+  .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+  .feature{background:rgba(255,255,255,.08);padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.10)}
+  .planet{
+    width:min(340px,75vw);aspect-ratio:1;margin:auto;border-radius:50%;
+    background:radial-gradient(circle at 35% 28%,#a5f3fc 0 8%,#2563eb 29%,#312e81 61%,#090f28 72%);
+    box-shadow:0 0 0 18px rgba(255,255,255,.04),0 0 65px rgba(34,211,238,.34);
+    display:grid;place-items:center;font-size:96px;position:relative
+  }
+  .planet:after{content:"";position:absolute;width:130%;height:30%;border:14px solid rgba(251,191,36,.55);border-radius:50%;transform:rotate(-14deg)}
+  .input-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  input{
+    flex:1;min-width:220px;padding:16px 18px;border-radius:16px;border:2px solid transparent;
+    font-size:18px;outline:none
+  }
+  input:focus{border-color:var(--cyan)}
+  button{
+    border:0;border-radius:16px;padding:15px 22px;font-size:18px;font-weight:900;cursor:pointer;
+    transition:.18s transform,.18s filter; font-family:inherit
+  }
+  button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .primary{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04152f;box-shadow:0 12px 25px rgba(34,211,238,.25)}
+  .secondary{background:#e0e7ff;color:#312e81}
+  .danger{background:#fee2e2;color:#991b1b}
+  .game-layout{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+  .side,.main-card{
+    background:rgba(255,255,255,.96);color:var(--ink);border-radius:24px;box-shadow:0 18px 55px rgba(0,0,0,.28)
+  }
+  .side{padding:18px;position:sticky;top:14px}
+  .side h3{margin:0 0 10px}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:12px}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .question-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .qnav{
+    aspect-ratio:1;padding:0;border-radius:12px;background:#e5e7eb;color:#374151;font-size:14px;
+    border:2px solid transparent
+  }
+  .qnav.current{border-color:#111827;transform:scale(1.07)}
+  .qnav.correct{background:#bbf7d0;color:#14532d}
+  .qnav.wrong{background:#fecaca;color:#7f1d1d}
+  .qnav.skipped{background:#fef3c7;color:#92400e}
+  .main-card{padding:22px}
+  .topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+  .progress-wrap{flex:1;min-width:200px}
+  .progress-label{display:flex;justify-content:space-between;font-weight:800;margin-bottom:7px}
+  .progress{height:13px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+  .progress > div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0;transition:.3s}
+  .score-pill{padding:10px 14px;border-radius:999px;background:#eef2ff;font-weight:900;color:#3730a3}
+  .topic{display:inline-block;margin-top:18px;background:#e0f2fe;color:#075985;padding:7px 12px;border-radius:999px;font-weight:900}
+  .question{font-size:clamp(22px,3vw,32px);line-height:1.55;margin:16px 0}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .choice{
+    text-align:left;padding:17px 18px;border:2px solid #dbe4f0;background:white;color:#17223b;
+    border-radius:18px;min-height:74px;line-height:1.5
+  }
+  .choice:hover{border-color:#60a5fa;background:#eff6ff}
+  .choice.selected{border-color:#2563eb;background:#dbeafe}
+  .choice.correct{border-color:#16a34a;background:#dcfce7;color:#14532d}
+  .choice.wrong{border-color:#dc2626;background:#fee2e2;color:#7f1d1d}
+  .choice:disabled{cursor:default;transform:none}
+  .feedback{display:none;margin-top:16px;padding:18px;border-radius:18px;line-height:1.7;font-size:17px}
+  .feedback.show{display:block;animation:fade .3s ease}
+  .feedback.ok{background:#dcfce7;border:2px solid #86efac;color:#14532d}
+  .feedback.no{background:#fee2e2;border:2px solid #fca5a5;color:#7f1d1d}
+  .feedback strong{font-size:20px}
+  .controls{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .summary{text-align:center}
+  .summary-card{
+    background:rgba(255,255,255,.97);color:var(--ink);border-radius:30px;padding:30px;box-shadow:0 25px 70px rgba(0,0,0,.32)
+  }
+  .score-circle{
+    width:190px;height:190px;border-radius:50%;display:grid;place-items:center;margin:20px auto;
+    background:conic-gradient(var(--cyan) 0deg,var(--violet) 260deg,#e5e7eb 260deg);
+    position:relative
+  }
+  .score-circle:after{content:"";position:absolute;inset:16px;border-radius:50%;background:white}
+  .score-text{position:relative;z-index:1;font-size:42px;font-weight:900}
+  .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+  .stat{padding:18px;border-radius:18px;background:#f3f4f6}
+  .stat b{font-size:28px;display:block}
+  .review-list{text-align:left;display:grid;gap:10px;max-height:340px;overflow:auto}
+  .review-item{padding:13px 15px;border-radius:14px;background:#f8fafc;border-left:6px solid #94a3b8}
+  .review-item.correct{border-left-color:#16a34a}
+  .review-item.wrong{border-left-color:#dc2626}
+  @media(max-width:860px){
+    .hero-grid,.game-layout{grid-template-columns:1fr}
+    .planet{width:230px}
+    .side{position:static}
+    .question-grid{grid-template-columns:repeat(10,1fr)}
+  }
+  @media(max-width:620px){
+    .wrap{width:96vw;padding-top:10px}
+    .hero,.main-card{padding:18px;border-radius:22px}
+    .hero-grid{display:flex;flex-direction:column-reverse}
+    .planet{width:180px;font-size:60px}
+    .feature-grid,.choices{grid-template-columns:1fr}
+    .question-grid{grid-template-columns:repeat(8,1fr)}
+    .choice{min-height:62px}
+    .summary-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="startScreen" class="screen active">
+    <div class="brand">KRU PAI CLASSROOM</div>
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">🧪 SCIENCE QUEST • ENTRANCE M.1</span>
+          <h1>ภารกิจพิชิต<br><span class="accent">วิทยาศาสตร์ 40 ข้อ</span></h1>
+          <p class="subtitle">ข้อสอบรวมทุกเรื่องระดับยาก เน้นคิดวิเคราะห์ เชื่อมโยงความรู้ และอ่านเฉลยได้ทันทีหลังตอบ</p>
+          <div class="feature-grid">
+            <div class="feature">🔬 ชีววิทยาและร่างกาย</div>
+            <div class="feature">⚗️ สารและการเปลี่ยนแปลง</div>
+            <div class="feature">⚡ แรง พลังงาน ไฟฟ้า</div>
+            <div class="feature">🌍 โลก อวกาศ สิ่งแวดล้อม</div>
+          </div>
+          <div class="input-row">
+            <input id="playerName" placeholder="พิมพ์ชื่อผู้เล่น" maxlength="30">
+            <button class="primary" onclick="startGame()">เริ่มภารกิจ 🚀</button>
+          </div>
+        </div>
+        <div class="planet">🔭</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gameScreen" class="screen">
+    <div class="brand">KRU PAI CLASSROOM • SCIENCE QUEST</div>
+    <div class="game-layout">
+      <aside class="side">
+        <h3>🧭 แผนที่ข้อสอบ</h3>
+        <div class="legend">
+          <span><i class="dot" style="background:#e5e7eb"></i> ยังไม่ทำ</span>
+          <span><i class="dot" style="background:#bbf7d0"></i> ถูก</span>
+          <span><i class="dot" style="background:#fecaca"></i> ผิด</span>
+          <span><i class="dot" style="background:#fef3c7"></i> ข้าม</span>
+        </div>
+        <div id="questionGrid" class="question-grid"></div>
+      </aside>
+
+      <main class="main-card">
+        <div class="topbar">
+          <div class="progress-wrap">
+            <div class="progress-label"><span id="qCounter">ข้อ 1 / 40</span><span id="answeredText">ตอบแล้ว 0 ข้อ</span></div>
+            <div class="progress"><div id="progressBar"></div></div>
+          </div>
+          <div class="score-pill">⭐ คะแนน <span id="score">0</span></div>
+        </div>
+        <div id="topic" class="topic"></div>
+        <div id="question" class="question"></div>
+        <div id="choices" class="choices"></div>
+        <div id="feedback" class="feedback"></div>
+        <div class="controls">
+          <button class="secondary" onclick="prevQuestion()">← ข้อก่อนหน้า</button>
+          <button class="danger" onclick="skipQuestion()">ข้ามไว้ก่อน</button>
+          <button class="primary" onclick="nextQuestion()">ข้อถัดไป →</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <section id="summaryScreen" class="screen summary">
+    <div class="brand">KRU PAI CLASSROOM • MISSION COMPLETE</div>
+    <div class="summary-card">
+      <h1 style="font-size:clamp(30px,5vw,54px);margin:0">🏆 สรุปผลภารกิจ</h1>
+      <p id="summaryName" style="font-size:21px"></p>
+      <div class="score-circle"><div class="score-text" id="finalPercent">0%</div></div>
+      <h2 id="finalMessage"></h2>
+      <div class="summary-grid">
+        <div class="stat"><b id="correctCount">0</b>ตอบถูก</div>
+        <div class="stat"><b id="wrongCount">0</b>ตอบผิด</div>
+        <div class="stat"><b id="unansweredCount">0</b>ยังไม่ตอบ</div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+        <button class="primary" onclick="restartGame()">เล่นใหม่อีกครั้ง</button>
+        <button class="secondary" onclick="toggleReview()">ดูรายการคำตอบ</button>
+      </div>
+      <div id="reviewList" class="review-list" style="display:none"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const questions = [
+{t:"ชีววิทยา • เซลล์",q:"เซลล์กล้ามเนื้อของนักกีฬามักมีไมโทคอนเดรียจำนวนมากกว่าปกติ เพราะเหตุใด",c:["ต้องควบคุมการผ่านเข้าออกของสารมากขึ้น","ต้องสร้างพลังงาน ATP สำหรับการหดตัวของกล้ามเนื้อ","ต้องสร้างโปรตีนเพื่อใช้ย่อยอาหาร","ต้องเก็บสารพันธุกรรมจำนวนมากขึ้น"],a:1,e:"ไมโทคอนเดรียเป็นแหล่งสร้างพลังงาน ATP เซลล์กล้ามเนื้อใช้พลังงานมากในการหดตัว จึงมักมีไมโทคอนเดรียจำนวนมาก"},
+{t:"ชีววิทยา • การลำเลียงสาร",q:"นำเซลล์พืชไปแช่ในสารละลายเกลือเข้มข้น พบว่าเยื่อหุ้มเซลล์ลอกจากผนังเซลล์ เหตุการณ์นี้เกิดจากอะไร",c:["น้ำแพร่เข้าสู่เซลล์ด้วยออสโมซิส","เกลือแพร่ออกจากเซลล์ด้วยการแพร่","น้ำออกจากเซลล์ด้วยออสโมซิส","ผนังเซลล์สลายตัวเพราะเกลือ"],a:2,e:"สารละลายภายนอกเข้มข้นกว่า น้ำจึงออกจากเซลล์ด้วยออสโมซิส ทำให้ไซโทพลาซึมหดและเยื่อหุ้มเซลล์ลอกจากผนังเซลล์ เรียกว่า plasmolysis"},
+{t:"ชีววิทยา • พืช",q:"ในวันที่อากาศร้อนจัดและแห้ง พืชส่วนใหญ่มักปิดปากใบ ผลโดยตรงที่สุดคือข้อใด",c:["การดูดแร่ธาตุเพิ่มขึ้น","การคายน้ำลดลง แต่การรับคาร์บอนไดออกไซด์ก็ลดลง","การสังเคราะห์ด้วยแสงเพิ่มขึ้นทันที","การลำเลียงน้ำตาลในโฟลเอ็มหยุดถาวร"],a:1,e:"การปิดปากใบช่วยลดการสูญเสียน้ำ แต่ขณะเดียวกันคาร์บอนไดออกไซด์เข้าสู่ใบได้น้อยลง จึงอาจลดอัตราการสังเคราะห์ด้วยแสง"},
+{t:"ชีววิทยา • ระบบย่อยอาหาร",q:"หากท่อน้ำดีอุดตัน การย่อยสารอาหารชนิดใดจะได้รับผลกระทบมากที่สุด",c:["โปรตีน","แป้ง","ไขมัน","วิตามินซี"],a:2,e:"น้ำดีช่วยทำให้ไขมันแตกเป็นหยดเล็ก ๆ เพิ่มพื้นที่ผิวให้เอนไซม์ไลเปสทำงาน การอุดตันจึงกระทบการย่อยและดูดซึมไขมันมากที่สุด"},
+{t:"ชีววิทยา • ระบบหายใจ",q:"เหตุใดผนังถุงลมปอดจึงบางมากและมีเส้นเลือดฝอยจำนวนมาก",c:["เพื่อป้องกันปอดแฟบ","เพื่อให้แลกเปลี่ยนแก๊สได้รวดเร็ว","เพื่อสร้างเม็ดเลือดแดง","เพื่อเพิ่มแรงดันอากาศในปอด"],a:1,e:"ผนังบางทำให้ระยะทางแพร่สั้น และเส้นเลือดฝอยจำนวนมากช่วยรักษาความต่างความเข้มข้น จึงแลกเปลี่ยน O₂ และ CO₂ ได้รวดเร็ว"},
+{t:"ชีววิทยา • ระบบหมุนเวียนเลือด",q:"หลอดเลือดใดมีความดันสูงที่สุดในคนปกติ",c:["หลอดเลือดดำใหญ่","หลอดเลือดฝอย","หลอดเลือดแดงเอออร์ตา","หลอดเลือดแดงปอด"],a:2,e:"เอออร์ตารับเลือดโดยตรงจากห้องล่างซ้ายซึ่งบีบตัวแรงที่สุด จึงมีความดันสูงกว่าหลอดเลือดส่วนอื่น"},
+{t:"ชีววิทยา • ระบบขับถ่าย",q:"สารใดปกติควรถูกกรองผ่านโกลเมอรูลัส แต่ถูกดูดกลับเกือบทั้งหมดในคนสุขภาพดี",c:["เม็ดเลือดแดง","โปรตีนโมเลกุลใหญ่","กลูโคส","เกล็ดเลือด"],a:2,e:"กลูโคสผ่านการกรองเข้าสู่ท่อหน่วยไตได้ แล้วถูกดูดกลับเกือบทั้งหมด โดยเฉพาะที่ท่อขดส่วนต้น"},
+{t:"ชีววิทยา • พันธุกรรม",q:"ถั่วลันเตาลักษณะเมล็ดกลม (R) เด่นต่อเมล็ดย่น (r) ผสม Rr × Rr โอกาสได้ลูกเมล็ดย่นเท่าใด",c:["0%","25%","50%","75%"],a:1,e:"ผังพันธุกรรมให้ RR : Rr : Rr : rr ดังนั้นลักษณะด้อยเมล็ดย่น rr มี 1 ใน 4 หรือ 25%"},
+{t:"ชีววิทยา • ระบบนิเวศ",q:"ถ้าผู้ล่าระดับสูงในระบบนิเวศลดลงอย่างมาก ผลที่มีแนวโน้มเกิดขึ้นก่อนคืออะไร",c:["ผู้ผลิตลดลงทันทีทุกชนิด","เหยื่อของผู้ล่าเพิ่มจำนวน","ผู้ย่อยสลายสูญพันธุ์","พลังงานในระบบนิเวศเพิ่มขึ้น"],a:1,e:"เมื่อผู้ล่าลดลง แรงกดดันต่อประชากรเหยื่อลดลง เหยื่อจึงมีแนวโน้มเพิ่มจำนวนก่อน และอาจเกิดผลกระทบลูกโซ่ตามมา"},
+{t:"ชีววิทยา • จุลินทรีย์",q:"การใช้ยาปฏิชีวนะรักษาโรคไข้หวัดจากไวรัสโดยไม่จำเป็น เสี่ยงก่อปัญหาใดมากที่สุด",c:["ไวรัสเปลี่ยนเป็นแบคทีเรีย","แบคทีเรียดื้อยาเพิ่มขึ้น","เม็ดเลือดแดงเพิ่มจำนวน","ภูมิคุ้มกันหยุดทำงานถาวร"],a:1,e:"ยาปฏิชีวนะไม่ฆ่าไวรัส การใช้พร่ำเพรื่อคัดเลือกให้แบคทีเรียที่ทนยาอยู่รอดและเพิ่มจำนวน เกิดปัญหาเชื้อดื้อยา"},
+{t:"เคมี • สารและสมบัติ",q:"ข้อใดเป็นสารบริสุทธิ์ทั้งหมด",c:["น้ำเกลือ อากาศ ทองเหลือง","ออกซิเจน ทองคำ น้ำกลั่น","นมสด น้ำอัดลม เหล็ก","ดิน น้ำทะเล คาร์บอนไดออกไซด์"],a:1,e:"ออกซิเจนและทองคำเป็นธาตุ ส่วนน้ำกลั่นเป็นสารประกอบบริสุทธิ์ ตัวเลือกอื่นมีสารผสมปะปน"},
+{t:"เคมี • การแยกสาร",q:"ต้องการแยกส่วนประกอบของหมึกปากกาที่ละลายน้ำได้ ควรใช้วิธีใดเหมาะที่สุด",c:["การกรอง","การตกผลึก","โครมาโทกราฟี","การกลั่นลำดับส่วน"],a:2,e:"โครมาโทกราฟีแยกสารสีตามความสามารถในการละลายในตัวทำละลายและการยึดติดกับตัวกลางที่ต่างกัน"},
+{t:"เคมี • สารละลาย",q:"ละลายน้ำตาล 20 กรัม ในน้ำ 80 กรัม สารละลายมีความเข้มข้นร้อยละโดยมวลเท่าใด",c:["20%","25%","40%","80%"],a:0,e:"มวลสารละลาย = 20 + 80 = 100 กรัม ร้อยละโดยมวล = (20/100)×100 = 20%"},
+{t:"เคมี • การละลาย",q:"วิธีใดทำให้น้ำตาลละลายในน้ำเร็วขึ้น แต่ไม่เพิ่มปริมาณสูงสุดที่ละลายได้ ณ อุณหภูมิเดิม",c:["เพิ่มอุณหภูมิ","คนสารละลาย","เพิ่มปริมาณน้ำ","ใช้ตัวทำละลายชนิดใหม่"],a:1,e:"การคนช่วยให้ตัวทำละลายสัมผัสตัวถูกละลายเร็วขึ้น จึงเพิ่มอัตราการละลาย แต่ไม่เปลี่ยนค่าการละลายสูงสุดที่อุณหภูมิเดิม"},
+{t:"เคมี • กรด–เบส",q:"สารละลาย X ทำให้ลิตมัสสีน้ำเงินเปลี่ยนเป็นแดง และมี pH = 3 ข้อใดถูกต้อง",c:["X เป็นเบสอ่อน","X เป็นกรด และมี H⁺ มากกว่าสาร pH 5 อยู่ 100 เท่า","X เป็นกลาง","X มี OH⁻ มากกว่า H⁺"],a:1,e:"pH 3 เป็นกรด และต่างจาก pH 5 สองหน่วย จึงมีความเข้มข้น H⁺ มากกว่า 10² หรือ 100 เท่า"},
+{t:"เคมี • การเปลี่ยนแปลงสาร",q:"ข้อใดเป็นการเปลี่ยนแปลงทางเคมีอย่างชัดเจน",c:["น้ำแข็งละลาย","น้ำเดือด","เหล็กเกิดสนิม","น้ำตาลละลายน้ำ"],a:2,e:"การเกิดสนิมสร้างสารใหม่คือเหล็กออกไซด์ ส่วนข้ออื่นเป็นการเปลี่ยนสถานะหรือการละลายที่ไม่เกิดสารใหม่"},
+{t:"เคมี • ธาตุและสารประกอบ",q:"เหตุใดสารประกอบจึงมีสมบัติแตกต่างจากธาตุองค์ประกอบเดิม",c:["เพราะอะตอมถูกทำลายทั้งหมด","เพราะธาตุรวมตัวกันทางเคมีในอัตราส่วนแน่นอน เกิดโครงสร้างใหม่","เพราะสารประกอบเป็นสารผสมเสมอ","เพราะสารประกอบไม่มีอนุภาค"],a:1,e:"เมื่อธาตุเกิดพันธะเคมีในอัตราส่วนแน่นอน จะได้สารใหม่ที่มีโครงสร้างและสมบัติแตกต่างจากธาตุตั้งต้น"},
+{t:"เคมี • ความหนาแน่น",q:"วัตถุ A มวล 120 กรัม ปริมาตร 150 ลูกบาศก์เซนติเมตร เมื่อนำลงน้ำจะเป็นอย่างไร",c:["จม เพราะหนาแน่น 1.25 g/cm³","ลอย เพราะหนาแน่น 0.8 g/cm³","แขวนลอย เพราะหนาแน่นเท่าน้ำ","ระบุไม่ได้"],a:1,e:"ความหนาแน่น = 120/150 = 0.8 g/cm³ น้อยกว่าน้ำประมาณ 1 g/cm³ จึงลอย"},
+{t:"ฟิสิกส์ • แรงและการเคลื่อนที่",q:"รถคันหนึ่งเคลื่อนที่ด้วยความเร็วคงที่บนถนนตรง ข้อใดสรุปได้ถูกต้องที่สุด",c:["ไม่มีแรงใดกระทำต่อรถ","แรงลัพธ์ที่กระทำต่อรถเป็นศูนย์","เครื่องยนต์ไม่ทำงาน","แรงเสียดทานเป็นศูนย์"],a:1,e:"ความเร็วคงที่หมายถึงความเร่งเป็นศูนย์ ตามกฎข้อที่ 2 ของนิวตัน แรงลัพธ์จึงเป็นศูนย์ แม้ยังมีแรงหลายแรงที่สมดุลกัน"},
+{t:"ฟิสิกส์ • แรงเสียดทาน",q:"เหตุใดดอกยางรถยนต์จึงช่วยให้รถหยุดได้ดีขึ้นบนถนนเปียก",c:["ลดมวลของรถ","เพิ่มแรงโน้มถ่วง","ช่วยรีดน้ำและเพิ่มแรงเสียดทานระหว่างยางกับถนน","ทำให้ล้อหมุนเร็วขึ้น"],a:2,e:"ดอกยางช่วยระบายน้ำ ลดการลื่นไถล และเพิ่มการยึดเกาะระหว่างยางกับพื้นถนน"},
+{t:"ฟิสิกส์ • งานและพลังงาน",q:"เด็กถือกระเป๋าหนัก 5 กิโลกรัม ยืนนิ่งเป็นเวลา 2 นาที ในความหมายทางฟิสิกส์ เด็กทำงานต่อกระเป๋าเท่าใด",c:["เป็นศูนย์ เพราะกระเป๋าไม่เคลื่อนที่","มากขึ้นตามเวลา","เท่ากับน้ำหนักของกระเป๋า","คำนวณไม่ได้เพราะไม่ทราบความสูง"],a:0,e:"งาน = แรง × การกระจัดในทิศของแรง เมื่อกระเป๋าไม่มีการกระจัด งานเชิงกลต่อกระเป๋าจึงเป็นศูนย์"},
+{t:"ฟิสิกส์ • เครื่องกล",q:"ทางลาดเอียงช่วยยกของขึ้นที่สูงได้ง่ายขึ้นเพราะเหตุใด",c:["ลดงานทั้งหมดให้เป็นศูนย์","ลดแรงที่ต้องใช้ แต่เพิ่มระยะทาง","เพิ่มมวลของวัตถุ","ทำให้แรงโน้มถ่วงหายไป"],a:1,e:"เครื่องกลอย่างง่ายแลกแรงกับระยะทาง ทางลาดทำให้ใช้แรงน้อยลง แต่ต้องเคลื่อนที่ไกลขึ้น งานอุดมคติยังใกล้เคียงเดิม"},
+{t:"ฟิสิกส์ • ความร้อน",q:"ช้อนโลหะและช้อนไม้วางในห้องเดียวกันนานพอ เมื่อจับช้อนโลหะรู้สึกเย็นกว่า เพราะเหตุใด",c:["โลหะมีอุณหภูมิต่ำกว่าเสมอ","โลหะนำความร้อนออกจากมือได้เร็วกว่า","ไม้สร้างความร้อนเอง","โลหะไม่มีพลังงานความร้อน"],a:1,e:"ทั้งสองอาจมีอุณหภูมิเท่ากัน แต่โลหะนำความร้อนได้ดี จึงถ่ายเทความร้อนจากมือเร็ว ทำให้รู้สึกเย็นกว่า"},
+{t:"ฟิสิกส์ • การเปลี่ยนสถานะ",q:"ขณะน้ำบริสุทธิ์กำลังเดือดที่ความดันคงที่ อุณหภูมิของน้ำเป็นอย่างไร",c:["เพิ่มขึ้นตลอดเวลา","ลดลงเรื่อย ๆ","คงที่จนกว่าจะเปลี่ยนเป็นไอหมด","สลับขึ้นลงแบบสุ่ม"],a:2,e:"พลังงานความร้อนที่ได้รับระหว่างเดือดใช้ในการเปลี่ยนสถานะ ไม่ได้เพิ่มพลังงานจลน์เฉลี่ย อุณหภูมิจึงคงที่"},
+{t:"ฟิสิกส์ • คลื่นเสียง",q:"เสียงสูงและเสียงดังแตกต่างกันอย่างไร",c:["เสียงสูงขึ้นกับแอมพลิจูด ส่วนเสียงดังขึ้นกับความถี่","เสียงสูงขึ้นกับความถี่ ส่วนเสียงดังขึ้นกับแอมพลิจูด","ทั้งคู่ขึ้นกับความเร็วเสียงเท่านั้น","ทั้งคู่เหมือนกัน"],a:1,e:"ระดับเสียงสูง–ต่ำขึ้นกับความถี่ ส่วนความดังสัมพันธ์กับแอมพลิจูดหรือพลังงานของคลื่นเสียง"},
+{t:"ฟิสิกส์ • แสง",q:"เมื่อแสงเดินทางจากอากาศเข้าสู่น้ำในแนวเฉียง แสงหักเหเข้าหาเส้นปกติ เพราะเหตุใด",c:["แสงมีความเร็วเพิ่มขึ้นในน้ำ","แสงมีความเร็วลดลงในน้ำ","แสงถูกน้ำดูดกลืนหมด","ความถี่ของแสงเพิ่มขึ้นมาก"],a:1,e:"แสงเดินทางในน้ำช้ากว่าในอากาศ จึงหักเหเข้าหาเส้นปกติ โดยความถี่คงเดิมแต่ความยาวคลื่นลดลง"},
+{t:"ฟิสิกส์ • ไฟฟ้า",q:"หลอดไฟ 2 ดวงเหมือนกันต่อแบบอนุกรมกับแบตเตอรี่ หากหลอดหนึ่งขาด จะเกิดอะไรขึ้น",c:["อีกหลอดสว่างเท่าเดิม","อีกหลอดสว่างกว่าเดิม","ทั้งสองดับ เพราะวงจรขาด","แบตเตอรี่ชาร์จตัวเอง"],a:2,e:"วงจรอนุกรมมีทางเดินกระแสเพียงทางเดียว เมื่อหลอดหนึ่งขาด วงจรเปิด กระแสจึงไหลไม่ได้ทั้งวงจร"},
+{t:"ฟิสิกส์ • แม่เหล็กไฟฟ้า",q:"วิธีใดทำให้แม่เหล็กไฟฟ้าแรงขึ้นอย่างเหมาะสม",c:["ลดจำนวนรอบขดลวดและลดกระแส","เพิ่มจำนวนรอบขดลวดและเพิ่มกระแส","ใช้แกนไม้แทนแกนเหล็ก","ตัดวงจรไฟฟ้า"],a:1,e:"สนามแม่เหล็กของขดลวดเพิ่มเมื่อจำนวนรอบมากขึ้นและกระแสสูงขึ้น การใช้แกนเหล็กยังช่วยเสริมสนามได้อีก"},
+{t:"โลก • โครงสร้างโลก",q:"นักวิทยาศาสตร์ทราบข้อมูลเกี่ยวกับโครงสร้างภายในโลกส่วนใหญ่จากหลักฐานใด",c:["สีของท้องฟ้า","การเดินทางของคลื่นไหวสะเทือน","การหมุนของดวงจันทร์","ปริมาณฝน"],a:1,e:"คลื่นไหวสะเทือน P และ S มีความเร็วและเส้นทางเปลี่ยนไปเมื่อผ่านชั้นวัสดุต่างกัน จึงใช้อนุมานโครงสร้างภายในโลก"},
+{t:"โลก • หินและวัฏจักรหิน",q:"หินแปรเกิดขึ้นได้อย่างไร",c:["แมกมาเย็นตัวเท่านั้น","ตะกอนทับถมโดยไม่เปลี่ยนแปลง","หินเดิมได้รับความร้อนและความดันสูงโดยไม่หลอมเหลวหมด","น้ำทะเลระเหยเพียงอย่างเดียว"],a:2,e:"หินแปรเกิดจากหินเดิมถูกความร้อนและความดันจนแร่และเนื้อหินเปลี่ยนไป แต่ยังไม่หลอมเป็นแมกมาทั้งหมด"},
+{t:"โลก • แผ่นธรณีภาค",q:"บริเวณขอบแผ่นธรณีภาคที่แผ่นมหาสมุทรมุดใต้แผ่นทวีป มักพบสิ่งใดร่วมกัน",c:["ร่องลึกก้นสมุทรและแนวภูเขาไฟ","ทะเลทรายและธารน้ำแข็ง","ที่ราบน้ำท่วมถึงเท่านั้น","ไม่มีแผ่นดินไหว"],a:0,e:"การมุดตัวก่อร่องลึกก้นสมุทร แผ่นดินไหว และแมกมาที่ขึ้นมาเกิดแนวภูเขาไฟบนแผ่นทวีป"},
+{t:"โลก • ลมฟ้าอากาศ",q:"ลมเกิดขึ้นโดยตรงจากสาเหตุใด",c:["โลกหยุดหมุน","อากาศเคลื่อนจากบริเวณความกดอากาศสูงไปต่ำ","ไอน้ำกลายเป็นน้ำแข็งเสมอ","ดวงจันทร์ดึงอากาศทั้งหมด"],a:1,e:"ความแตกต่างของอุณหภูมิทำให้เกิดความต่างความกดอากาศ อากาศจึงเคลื่อนจากบริเวณความกดสูงไปยังความกดต่ำ เกิดเป็นลม"},
+{t:"โลก • วัฏจักรน้ำ",q:"กระบวนการใดทำให้ไอน้ำในบรรยากาศกลายเป็นหยดน้ำเล็ก ๆ ก่อตัวเป็นเมฆ",c:["การระเหย","การควบแน่น","การซึมลงดิน","การคายน้ำ"],a:1,e:"เมื่อไอน้ำเย็นลงจะควบแน่นเกาะอนุภาคเล็ก ๆ กลายเป็นหยดน้ำหรือผลึกน้ำแข็งรวมกันเป็นเมฆ"},
+{t:"สิ่งแวดล้อม • ภาวะเรือนกระจก",q:"ก๊าซเรือนกระจกทำให้อุณหภูมิโลกสูงขึ้นได้อย่างไร",c:["สะท้อนแสงอาทิตย์ทั้งหมดออกสู่อวกาศ","ดูดกลืนและแผ่รังสีอินฟราเรดกลับบางส่วน","สร้างออกซิเจนจำนวนมาก","หยุดการหมุนของโลก"],a:1,e:"พื้นโลกแผ่รังสีอินฟราเรด ก๊าซเรือนกระจกดูดกลืนแล้วแผ่กลับบางส่วน ทำให้ความร้อนหนีออกสู่อวกาศได้น้อยลง"},
+{t:"ดาราศาสตร์ • ระบบสุริยะ",q:"เหตุใดดาวเคราะห์จึงโคจรรอบดวงอาทิตย์แทนที่จะเคลื่อนเป็นเส้นตรงออกไป",c:["ไม่มีแรงใดกระทำ","แรงโน้มถ่วงของดวงอาทิตย์ทำหน้าที่เป็นแรงสู่ศูนย์กลาง","ลมสุริยะผลักเข้าหาดวงอาทิตย์","ดาวเคราะห์หยุดนิ่ง"],a:1,e:"ดาวเคราะห์มีแนวโน้มเคลื่อนตรงตามความเฉื่อย แต่แรงโน้มถ่วงดวงอาทิตย์ดึงเข้าหาศูนย์กลาง ทำให้เส้นทางโค้งเป็นวงโคจร"},
+{t:"ดาราศาสตร์ • ฤดูกาล",q:"สาเหตุหลักของการเกิดฤดูกาลบนโลกคืออะไร",c:["โลกอยู่ใกล้–ไกลดวงอาทิตย์มากในแต่ละเดือน","แกนโลกเอียงและโลกโคจรรอบดวงอาทิตย์","ดวงอาทิตย์มีขนาดเปลี่ยนไป","ดวงจันทร์บังแสงเป็นเวลานาน"],a:1,e:"แกนโลกเอียงประมาณ 23.5° ทำให้แต่ละซีกโลกได้รับแสงต่างกันระหว่างการโคจรรอบดวงอาทิตย์ จึงเกิดฤดูกาล"},
+{t:"ดาราศาสตร์ • ข้างขึ้นข้างแรม",q:"ข้างขึ้นข้างแรมเกิดจากอะไร",c:["เงาโลกบังดวงจันทร์ทุกคืน","ส่วนสว่างของดวงจันทร์ที่มองเห็นจากโลกเปลี่ยนไปตามตำแหน่ง","ดวงจันทร์สร้างแสงได้ไม่เท่ากัน","เมฆบังดวงจันทร์เป็นรอบ"],a:1,e:"ดวงจันทร์สะท้อนแสงอาทิตย์ ครึ่งหนึ่งสว่างเสมอ แต่ตำแหน่งสัมพันธ์โลก–ดวงจันทร์–ดวงอาทิตย์ทำให้เราเห็นส่วนสว่างต่างกัน"},
+{t:"ดาราศาสตร์ • สุริยุปราคา",q:"สุริยุปราคาเกิดเมื่อวัตถุเรียงตัวแบบใด",c:["ดวงอาทิตย์–โลก–ดวงจันทร์","โลก–ดวงอาทิตย์–ดวงจันทร์","ดวงอาทิตย์–ดวงจันทร์–โลก","ดวงจันทร์–โลก–ดวงอาทิตย์เสมอทุกคืน"],a:2,e:"สุริยุปราคาเกิดเมื่อดวงจันทร์อยู่ระหว่างดวงอาทิตย์กับโลก เงาดวงจันทร์จึงตกบนบางบริเวณของโลก"},
+{t:"วิทยาศาสตร์ประยุกต์ • การทดลอง",q:"นักเรียนทดลองผลของปริมาณแสงต่อการเจริญของต้นถั่ว ตัวแปรต้นคืออะไร",c:["ความสูงของต้นถั่ว","ชนิดของต้นถั่ว","ปริมาณแสงที่ได้รับ","จำนวนใบหลังทดลอง"],a:2,e:"ตัวแปรต้นคือสิ่งที่ผู้ทดลองตั้งใจเปลี่ยน ในกรณีนี้คือปริมาณแสง ส่วนความสูงหรือจำนวนใบเป็นตัวแปรตาม"},
+{t:"วิทยาศาสตร์ประยุกต์ • การวัด",q:"หากต้องการวัดปริมาตรก้อนหินรูปร่างไม่แน่นอน วิธีใดเหมาะสมที่สุด",c:["ใช้ไม้บรรทัดวัดด้านทั้งสาม","ชั่งด้วยเครื่องชั่งสปริง","ใช้การแทนที่น้ำในกระบอกตวง","ใช้เทอร์มอมิเตอร์"],a:2,e:"ก้อนหินรูปร่างไม่แน่นอนวัดปริมาตรได้จากปริมาตรน้ำที่เพิ่มขึ้นเมื่อจุ่มก้อนหินลงในกระบอกตวง"},
+{t:"วิทยาศาสตร์ประยุกต์ • วิเคราะห์ข้อมูล",q:"การทดลองหนึ่งทำซ้ำ 5 ครั้งได้ค่า 12, 12, 13, 12 และ 30 หน่วย ควรจัดการกับข้อมูล 30 อย่างไรเหมาะสมที่สุด",c:["ลบทิ้งทันทีโดยไม่ตรวจสอบ","ยอมรับว่าเป็นค่าปกติเสมอ","ตรวจสอบขั้นตอนและเครื่องมือ เพราะอาจเป็นค่าผิดปกติ","เปลี่ยนค่า 30 เป็น 12 โดยอัตโนมัติ"],a:2,e:"ค่า 30 แตกต่างจากค่าอื่นมาก ควรตรวจสอบความผิดพลาดของการวัด ขั้นตอน และเครื่องมือก่อนตัดสินใจว่าจะใช้หรือทำซ้ำ"}
+];
+
+let current = 0;
+let player = "";
+let state = questions.map(()=>({status:"unanswered", selected:null}));
+let score = 0;
+
+function startGame(){
+  const name = document.getElementById("playerName").value.trim();
+  if(!name){alert("กรุณาพิมพ์ชื่อผู้เล่นก่อนเริ่มเกม");return;}
+  player = name;
+  document.getElementById("startScreen").classList.remove("active");
+  document.getElementById("gameScreen").classList.add("active");
+  buildGrid(); render();
+}
+function buildGrid(){
+  const grid=document.getElementById("questionGrid");
+  grid.innerHTML="";
+  questions.forEach((_,i)=>{
+    const b=document.createElement("button");
+    b.className="qnav"; b.textContent=i+1;
+    b.onclick=()=>{current=i;render();}
+    grid.appendChild(b);
+  });
+}
+function render(){
+  const q=questions[current], s=state[current];
+  document.getElementById("qCounter").textContent=`ข้อ ${current+1} / ${questions.length}`;
+  document.getElementById("topic").textContent=q.t;
+  document.getElementById("question").textContent=q.q;
+  document.getElementById("score").textContent=score;
+  const answered=state.filter(x=>x.status==="correct"||x.status==="wrong").length;
+  document.getElementById("answeredText").textContent=`ตอบแล้ว ${answered} ข้อ`;
+  document.getElementById("progressBar").style.width=((answered/questions.length)*100)+"%";
+  const choices=document.getElementById("choices"); choices.innerHTML="";
+  q.c.forEach((text,i)=>{
+    const b=document.createElement("button");
+    b.className="choice"; b.innerHTML=`<b>${String.fromCharCode(65+i)}.</b> ${text}`;
+    if(s.selected===i) b.classList.add("selected");
+    if(s.status==="correct"||s.status==="wrong"){
+      b.disabled=true;
+      if(i===q.a) b.classList.add("correct");
+      if(i===s.selected && i!==q.a) b.classList.add("wrong");
+    }
+    b.onclick=()=>answer(i);
+    choices.appendChild(b);
+  });
+  const f=document.getElementById("feedback");
+  if(s.status==="correct"){
+    f.className="feedback show ok";
+    f.innerHTML=`<strong>✅ ถูกต้อง!</strong><br>${q.e}`;
+  }else if(s.status==="wrong"){
+    f.className="feedback show no";
+    f.innerHTML=`<strong>❌ ยังไม่ถูก คำตอบที่ถูกคือ ${String.fromCharCode(65+q.a)}.</strong><br>${q.e}`;
+  }else if(s.status==="skipped"){
+    f.className="feedback show";
+    f.style.background="#fef3c7";f.style.border="2px solid #fcd34d";f.style.color="#78350f";
+    f.innerHTML="<strong>⏸️ ข้อนี้ถูกข้ามไว้</strong><br>กลับมาตอบภายหลังได้จากแผนที่ข้อสอบ";
+  }else{
+    f.className="feedback";f.style="";
+    f.innerHTML="";
+  }
+  updateGrid();
+}
+function answer(i){
+  const s=state[current];
+  if(s.status==="correct"||s.status==="wrong") return;
+  s.selected=i;
+  if(i===questions[current].a){s.status="correct";score++;}
+  else{s.status="wrong";}
+  render();
+}
+function skipQuestion(){
+  if(state[current].status==="unanswered") state[current].status="skipped";
+  nextQuestion();
+}
+function nextQuestion(){
+  if(current<questions.length-1){current++;render();}
+  else finish();
+}
+function prevQuestion(){if(current>0){current--;render();}}
+function updateGrid(){
+  [...document.querySelectorAll(".qnav")].forEach((b,i)=>{
+    b.className="qnav";
+    if(state[i].status!=="unanswered") b.classList.add(state[i].status);
+    if(i===current) b.classList.add("current");
+  });
+}
+function finish(){
+  const done=state.filter(s=>s.status==="correct"||s.status==="wrong").length;
+  if(done<questions.length){
+    const remaining=questions.length-done;
+    if(!confirm(`ยังมี ${remaining} ข้อที่ยังไม่ตอบ ต้องการส่งคำตอบเลยหรือไม่?`)) return;
+  }
+  document.getElementById("gameScreen").classList.remove("active");
+  document.getElementById("summaryScreen").classList.add("active");
+  const correct=state.filter(s=>s.status==="correct").length;
+  const wrong=state.filter(s=>s.status==="wrong").length;
+  const unanswered=questions.length-correct-wrong;
+  const percent=Math.round(correct/questions.length*100);
+  document.getElementById("summaryName").textContent=`ผู้เข้าสอบ: ${player}`;
+  document.getElementById("finalPercent").textContent=percent+"%";
+  document.getElementById("correctCount").textContent=correct;
+  document.getElementById("wrongCount").textContent=wrong;
+  document.getElementById("unansweredCount").textContent=unanswered;
+  document.getElementById("finalMessage").textContent=percent>=80?"ยอดเยี่ยม! พร้อมลุยสนามสอบจริง 🌟":percent>=60?"ทำได้ดีมาก ทบทวนจุดที่พลาดอีกนิด 💪":"ยังพัฒนาได้อีก อ่านเฉลยแล้วลองใหม่อีกครั้ง 📚";
+  const list=document.getElementById("reviewList");list.innerHTML="";
+  questions.forEach((q,i)=>{
+    const s=state[i], d=document.createElement("div");
+    d.className="review-item "+(s.status==="correct"?"correct":s.status==="wrong"?"wrong":"");
+    const result=s.status==="correct"?"✅ ถูก":s.status==="wrong"?"❌ ผิด":"⏸️ ยังไม่ตอบ";
+    d.innerHTML=`<b>ข้อ ${i+1} • ${result}</b><br>${q.q}<br><small>คำตอบ: ${String.fromCharCode(65+q.a)}. ${q.c[q.a]}</small>`;
+    list.appendChild(d);
+  });
+}
+function toggleReview(){
+  const l=document.getElementById("reviewList");
+  l.style.display=l.style.display==="none"?"grid":"none";
+}
+function restartGame(){
+  current=0;score=0;state=questions.map(()=>({status:"unanswered",selected:null}));
+  document.getElementById("summaryScreen").classList.remove("active");
+  document.getElementById("startScreen").classList.add("active");
+}
+</script>
+</body>
+</html>
